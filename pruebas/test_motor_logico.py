@@ -1,4 +1,4 @@
-"""Pruebas del motor proposicional — integrante 4.
+"""Pruebas del motor proposicional 
 
 Ejecutar desde la raíz del repositorio:
     python -m unittest discover -s pruebas -v
