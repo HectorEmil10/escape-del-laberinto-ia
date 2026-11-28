@@ -1,23 +1,7 @@
-"""Nivel 1: agente perseguidor con A* (Integrante 2 Rodrigo Yo).
+"""Nivel 1: agente perseguidor con A*
 
 Se basa en el Algoritmo 5 (A*) del Tema 3.
 
-Lo que ya nos da el motor del Integrante 1 (carpeta nucleo/):
-  - Un estado es una celda (x, y). El estado del juego trae pos_agente y pos_jugador.
-  - estado.laberinto.vecinos(pos) nos da los movimientos posibles desde una celda
-    (cada uno cuesta 1). Salen en este orden: ARRIBA, ABAJO, IZQUIERDA, DERECHA,
-    y ese orden afecta cuando hay rutas igual de cortas.
-  - La heurística es distancia_manhattan(a, b), que ya está en nucleo/mapa.py.
-
-Lo que hace _a_estrella: arma la frontera, g y padre, saca la celda con menor
-f = g + h, y si es la meta arma la ruta hacia atrás con los padres. Si no es la
-meta, revisa sus vecinos y los actualiza si son nuevos o si encontró un camino
-más barato.
-
-Con el motor: elegir_movimiento(estado) regresa 'ARRIBA', 'ABAJO', 'IZQUIERDA'
-o 'DERECHA'. Se calcula en cada turno del agente (no hay rutas guardadas de
-antes): el inicio es donde está el agente, la meta es donde está el jugador, y
-solo se usa el primer paso de la ruta.
 """
 
 import heapq
