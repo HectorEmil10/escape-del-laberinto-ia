@@ -11,7 +11,7 @@ TECLAS_A_ACCION = {
 
 
 def renderizar_ascii(estado: EstadoJuego) -> str:
-    """Dibuja el tablero con y=10 arriba y y=1 abajo."""
+    #Dibuja el tablero
     lab = estado.laberinto
     filas: list[str] = []
     for y in range(ALTO, 0, -1):
@@ -19,7 +19,7 @@ def renderizar_ascii(estado: EstadoJuego) -> str:
         for x in range(1, ANCHO + 1):
             pos = (x, y)
             if pos == estado.pos_jugador and pos == estado.pos_agente:
-                celdas.append("X")  # Captura
+                celdas.append("X")  
             elif pos == estado.pos_jugador:
                 celdas.append("P")
             elif pos == estado.pos_agente:
