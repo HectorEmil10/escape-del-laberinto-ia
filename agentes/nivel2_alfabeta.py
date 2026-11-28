@@ -11,7 +11,7 @@ from nucleo.mapa import ACCIONES, Laberinto, Posicion, distancia_manhattan  # no
 
 class EstadoSimulacion:
     """Clase auxiliar ligera para simular estados futuros en el árbol de búsqueda 
-    sin alterar el estado real del motor del juego proporcionado por el Integrante 1.
+    sin alterar el estado real del motor del juego.
     """
     def __init__(self, pos_agente: Posicion, pos_jugador: Posicion, salida: Posicion, laberinto: Laberinto):
         self.pos_agente = pos_agente
@@ -76,7 +76,7 @@ class AgenteAlfaBeta(AgenteBase):
     # Contrato con el motor
     # ------------------------------------------------------------------
     def elegir_movimiento(self, estado: EstadoJuego) -> str:
-        # Obtenemos la posición de la salida desde el estado o el laberinto
+        # Obtiene la posición de la salida desde el estado o el laberinto
         salida_celda = getattr(estado, "salida", getattr(estado.laberinto, "salida", (10, 10)))
         
         sim_estado = EstadoSimulacion(
