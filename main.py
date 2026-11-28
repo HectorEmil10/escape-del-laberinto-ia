@@ -5,7 +5,8 @@ from agentes.nivel1_astar import AgenteAStar
 from agentes.nivel2_alfabeta import AgenteAlfaBeta
 from agentes.nivel3_guardian import AgenteGuardian
 from interfaz.consola_basica import ejecutar_en_consola
-
+# Reemplaza esta línea con el import real que usa tu archivo main_grafico.py:
+from interfaz.pygame_moria import ejecutar_en_pygame
 from nucleo.mapa import cargar_laberinto_desde_archivo
 from nucleo.motor import MotorJuego
 
