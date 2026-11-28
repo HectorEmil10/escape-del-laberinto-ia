@@ -325,9 +325,7 @@ class Interfaz:
     def _pantalla_cinematografica(self, motor, resultado):
         """Presenta los finales pixel art sin alterar el estado del motor.
 
-        Se utilizan imágenes sin botones, así los controles siguen siendo
-        texto real del juego, no zonas clicables ficticias. Escala con aspecto
-        preservado en ventanas anchas o estrechas.
+        Escala con aspecto preservado en ventanas anchas o estrechas.
         """
         p = self.pantalla
         w, h = self.ancho_logico, self.alto_logico
@@ -347,7 +345,7 @@ class Interfaz:
             area_arte = pygame.Rect(15, 18, w - 30, max(1, h - 144))
             self._dibujar_arte_escena(p, escena, area_arte, recortar=False)
         else:
-            # Respaldo cuando faltan los PNG de los finales definitivos.
+            # Respaldo cuando faltan los PNG de los finales.
             pygame.draw.rect(p, (37, 28, 23),
                              pygame.Rect(15, 18, w - 30, h - 144))
             texto = "GAME OVER" if perdio else "¡GANASTE!"
@@ -378,8 +376,7 @@ class Interfaz:
     def _superacion_intermedia(self):
         """Franja clásica sobre el laberinto para niveles 1 y 2.
 
-        Conserva el tablero y la bitácora visibles como en la interfaz
-        original. El texto se pinta a resolución real en _presentar_escalado().
+        Conserva el tablero y la bitácora visibles y el texto se pinta a resolución real en _presentar_escalado().
         """
         p = self.pantalla
         cy = TOP + CELDA * TAM // 2
@@ -544,17 +541,16 @@ class Interfaz:
 
     @staticmethod
     def _cargar_sprite_agente():
-        """Sprite del Troll (opcional); también admite el nombre antiguo del PNG."""
-        carpeta = Path(__file__).resolve().parent.parent / "assets" / "personajes"
-        ruta = carpeta / "troll.png"
-        if not ruta.is_file():
-            ruta = carpeta / "balrog.png"
-        try:
-            sprite = pygame.image.load(str(ruta)).convert_alpha()
-            return pygame.transform.smoothscale(sprite, (58, 58))
-        except (OSError, pygame.error):
-            return None
-
+      """Carga y ajusta el sprite del Troll."""
+      carpeta = Path(__file__).resolve().parent.parent / "assets" / "personajes"
+      ruta = carpeta / "troll.png"
+  
+      try:
+          sprite = pygame.image.load(str(ruta)).convert_alpha()
+          return pygame.transform.smoothscale(sprite, (58, 58))
+      except (OSError, pygame.error):
+          return None
+  
     def _dibujar_agente(self, p, centro):
         """La figura no afecta el movimiento ni el algoritmo del agente."""
         if self.sprite_agente is None:
@@ -564,7 +560,7 @@ class Interfaz:
             p.blit(self.sprite_agente, destino)
 
     def _dibujar_jugador(self, p, centro, t):
-        """Dibuja a Gandalf si el recurso existe, o al explorador original."""
+        """Dibuja a Gandalf si el recurso existe, o un dibujo alternativo."""
         if self.sprite_jugador is None:
             self._explorador(p, centro, t)
         else:
@@ -883,7 +879,7 @@ TECLAS = {
 
 
 def ejecutar_en_pygame(motor: MotorJuego) -> None:
-    """Menú principal y tres niveles conectados al motor original del juego."""
+    """Menú principal y tres niveles conectados al MotorJuego."""
     interfaz = Interfaz()
     musica = GestorMusica()
     reloj = pygame.time.Clock()
@@ -944,7 +940,7 @@ def ejecutar_en_pygame(motor: MotorJuego) -> None:
                             return
                 continue
 
-            # Controles de juego (sin cambios de reglas ni algoritmos).
+            # Controles de juego.
             if evento.type != pygame.KEYDOWN:
                 continue
             if evento.key == pygame.K_ESCAPE:
