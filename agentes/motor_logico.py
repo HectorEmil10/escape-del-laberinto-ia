@@ -1,7 +1,7 @@
 """Motor de inferencia proposicional del nivel 3.
 
-Este módulo no mueve al personaje ni determina patrullajes: solamente
-almacena proposiciones, aplica reglas y contesta consultas lógicas.
+Implementa una base de conocimiento con hechos y reglas de Horn.
+Resuelve consultas mediante encadenamiento hacia adelante.
 """
 
 from __future__ import annotations
@@ -120,11 +120,11 @@ class BaseConocimiento:
     def _encadenamiento_hacia_adelante(
         self, objetivo: str | None,
     ) -> tuple[bool, set[str], list[str]]:
-        """Adaptación de ¿IMPLICACIÓN-EHD-LP?(BC, q), Tema 4, Algoritmo 6
-
-        cuenta[c]: cuántas premisas faltan para activar una regla
-        inferido: símbolos que ya fueron procesados
-        agenda: símbolos verdaderos pendientes por procesar
+        """Implementa el encadenamiento hacia adelante del Tema 4, Algoritmo 6.
+    
+        cuenta: premisas pendientes para activar cada regla.
+        agenda: hechos verdaderos pendientes de procesamiento.
+        inferido: proposiciones que ya fueron procesadas.
         """
         cuenta = [len(regla.premisas) for regla in self.reglas]
         # Índice para buscar únicamente reglas cuyo antecedente contiene p
