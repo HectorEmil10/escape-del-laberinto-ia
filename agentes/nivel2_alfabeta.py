@@ -10,8 +10,8 @@ from nucleo.mapa import ACCIONES, Laberinto, Posicion, distancia_manhattan  # no
 
 
 class EstadoSimulacion:
-    """Clase auxiliar ligera para simular estados futuros en el árbol de búsqueda 
-    sin alterar el estado real del motor del juego.
+    """Representa estados futuros del árbol Minimax sin modificar
+    el estado real de la partida.
     """
     def __init__(self, pos_agente: Posicion, pos_jugador: Posicion, salida: Posicion, laberinto: Laberinto):
         self.pos_agente = pos_agente
