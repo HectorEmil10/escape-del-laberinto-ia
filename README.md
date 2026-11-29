@@ -39,12 +39,12 @@ Para usar **solo la consola**, no es necesario instalar PyGame.
 ```powershell
 py main.py               # interfaz gráfica (requiere pygame-ce)
 py main.py --consola     # interfaz ASCII
-py probar_nivel3.py      # prueba manual del escenario 3 aislado
+py -m unittest pruebas.test_demostracion_captura_inferencia -v  # captura controlada nivel 3
 ```
 
 En el modo gráfico se juega con **W/A/S/D o flechas**. También se puede pulsar
 **H** para mostrar/ocultar la última ruta A*, **L** para alternar la luz,
-**R** para reiniciar el nivel, **Enter** para avanzar tras escapar y **Esc**
+**R** para reiniciar el nivel, **M** para activar/desactivar música, **Enter** para avanzar tras escapar y **Esc**
 para salir. En consola se emplea **W/A/S/D**, y **Q** para finalizar.
 
 ## Pruebas
@@ -54,7 +54,8 @@ py -m unittest discover -s pruebas -v
 ```
 
 Pruebas incluidas: estado y motor, A*, minimax con poda, motor lógico, guardián,
-y la conexión básica de los tres niveles.
+la conexión básica de los tres niveles y una demostración controlada de captura por inferencia.
+El archivo del sprite del Troll es `assets/personajes/troll.png`.
 
 ## Organización
 
