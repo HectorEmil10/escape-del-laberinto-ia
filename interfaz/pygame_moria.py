@@ -323,9 +323,10 @@ class Interfaz:
         destino.set_clip(anterior)
 
     def _pantalla_cinematografica(self, motor, resultado):
-        """Presenta los finales pixel art sin alterar el estado del motor.
+        """Muestra las pantallas de victoria y derrota.
 
-        Escala con aspecto preservado en ventanas anchas o estrechas.
+        Mantiene la proporción de las imágenes y presenta los controles
+        de manera independiente.
         """
         p = self.pantalla
         w, h = self.ancho_logico, self.alto_logico
