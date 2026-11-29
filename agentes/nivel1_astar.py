@@ -1,7 +1,7 @@
-"""Nivel 1: agente perseguidor con A*
+"""Agente perseguidor del nivel 1 mediante búsqueda A*.
 
-Se basa en el Algoritmo 5 (A*) del Tema 3.
-
+Implementa el Algoritmo 5 del Tema 3 con costo unitario
+y distancia Manhattan como heurística.
 """
 
 import heapq
