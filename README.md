@@ -115,11 +115,6 @@ python -m unittest discover -s pruebas -v
 - `pruebas/`: pruebas unitarias y de integración.
 - `requirements.txt`: dependencia gráfica.
 
-La interfaz intenta cargar `assets/personajes/gandalf.png` y
-`assets/personajes/troll.png`. El ZIP incluye `gandalf.png` y `balrog.png`,
-pero no `troll.png`, de modo que el perseguidor se representa mediante el
-dibujo alternativo previsto por la interfaz. Si se desea usar un sprite del
-troll, habrá que proporcionar un archivo llamado `troll.png`.
 
 ## Informe y evidencias
 
