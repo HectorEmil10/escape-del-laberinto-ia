@@ -544,7 +544,7 @@ class Interfaz:
     def _cargar_sprite_agente():
       """Carga y ajusta el sprite del Troll."""
       carpeta = Path(__file__).resolve().parent.parent / "assets" / "personajes"
-      ruta = carpeta / "troll.png"
+      ruta = carpeta / "balrog.png"
   
       try:
           sprite = pygame.image.load(str(ruta)).convert_alpha()
