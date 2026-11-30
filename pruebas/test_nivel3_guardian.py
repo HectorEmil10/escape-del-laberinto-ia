@@ -19,9 +19,9 @@ class TestGuardian(unittest.TestCase):
 
     def test_captura_en_motor(self):
         motor = MotorJuego([(self.lab, self.agente)])
-        motor.estado = EstadoJuego(self.lab, (9, 7), (9, 9), "HUMANO")
-        self.assertEqual(motor.ejecutar_turno_humano("ARRIBA"), ResultadoNivel.EN_CURSO)
-        self.assertEqual(motor.ejecutar_turno_agente(), ("ABAJO", ResultadoNivel.CAPTURA_AGENTE))
+        motor.estado = EstadoJuego(self.lab, (10, 9), (8, 9), "HUMANO")
+        self.assertEqual(motor.ejecutar_turno_humano("IZQUIERDA"), ResultadoNivel.EN_CURSO)
+        self.assertEqual(motor.ejecutar_turno_agente(), ("DERECHA", ResultadoNivel.CAPTURA_AGENTE))
 
 
 if __name__ == "__main__":
