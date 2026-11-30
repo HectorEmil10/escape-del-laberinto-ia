@@ -80,21 +80,28 @@ python main.py --consola
 En la consola se utilizan **W/A/S/D** (mayúsculas o minúsculas) y **Q** para salir.
 Solo se aceptan movimientos válidos; no es posible atravesar obstáculos.
 
-## Pruebas automáticas
+## Prueba controlada de captura
 
-Desde la raíz del repositorio, ejecutar todas las pruebas existentes:
+La carpeta `pruebas/` conserva una sola prueba automática:
+`test_captura_en_motor`, en `pruebas/test_nivel3_guardian.py`.
+Prepara un estado específico con el guardián en `(8,9)` y el jugador
+en `(10,9)`. El jugador se mueve a la izquierda y llega a `(9,9)`;
+el guardián lo detecta a su derecha, consulta `MoverDerecha_0` y
+responde con `DERECHA`. La prueba verifica `CAPTURA_AGENTE` y que
+la decisión provino del modo `INFERENCIA`, no solo del patrullaje.
+La prueba no modifica el mapa original del nivel 3.
 
-```bash
-python -m unittest discover -s pruebas -v
-```
-
-La carpeta `pruebas/` incluye comprobaciones del motor, A*, minimax alfa-beta,
-la base de conocimiento, el guardián y la integración de los tres niveles.
-También contiene un caso controlado de captura del guardián en
-`pruebas/test_nivel3_guardian.py` (no requiere un archivo adicional):
+Desde la raíz del repositorio se ejecuta así:
 
 ```bash
 python -m unittest pruebas.test_nivel3_guardian.TestGuardian.test_captura_en_motor -v
+```
+
+También puede ejecutarse con el descubrimiento automático de `unittest`,
+que actualmente encontrará esa única prueba:
+
+```bash
+python -m unittest discover -s pruebas -v
 ```
 
 ## Estructura del proyecto
@@ -108,9 +115,11 @@ python -m unittest pruebas.test_nivel3_guardian.TestGuardian.test_captura_en_mot
 - `pruebas/`: pruebas unitarias y de integración.
 - `requirements.txt`: dependencia gráfica.
 
-Los sprites se cargan desde `assets/personajes/gandalf.png` y
-`assets/personajes/troll.png`. La interfaz dispone de dibujos alternativos si
-no se puede cargar alguna imagen.
+La interfaz intenta cargar `assets/personajes/gandalf.png` y
+`assets/personajes/troll.png`. El ZIP incluye `gandalf.png` y `balrog.png`,
+pero no `troll.png`, de modo que el perseguidor se representa mediante el
+dibujo alternativo previsto por la interfaz. Si se desea usar un sprite del
+troll, habrá que proporcionar un archivo llamado `troll.png`.
 
 ## Informe y evidencias
 
