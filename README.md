@@ -124,7 +124,7 @@ troll, habrá que proporcionar un archivo llamado `troll.png`.
 ## Informe y evidencias
 
 El informe técnico y las capturas de ejecución se entregan por separado en
-Overleaf. El código fuente, los mapas y los recursos para reproducir la partida
+el documento PDF. El código fuente, los mapas y los recursos para reproducir la partida
 se mantienen en este repositorio.
 
 ## Aviso sobre propiedad intelectual
